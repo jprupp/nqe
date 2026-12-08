@@ -90,13 +90,6 @@ main =
                 addChild sup (throwIO TestError1)
                 threadDelay $ 500 * 1000
         action `shouldThrow` threadError testError1
-      it "both processes crash" $ do
-        let action =
-              withSupervisor IgnoreGraceful $ \sup -> do
-                addChild sup (throwIO TestError1)
-                addChild sup (throwIO TestError2)
-                threadDelay $ 500 * 1000
-        action `shouldThrow` threadError testError
       it "reports a child that was cancelled behind its back" $ do
         let cancelled AsyncCancelled = True
             action =

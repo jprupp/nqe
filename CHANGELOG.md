@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
   `stack.yaml` for local paths (`check-stack-paths`) and the cache of the
   Nix build kept per release of nixpkgs.
+- The test of two children that crash under `IgnoreGraceful` goes: the
+  test of one child that crashes runs the same re-throw, and the test of
+  monitoring has two children that crash.
 
 ## 0.7.0 - 2026-11-15
 ### Changed
