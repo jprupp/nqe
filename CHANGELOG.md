@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Added
+
+- `flake.nix`, for the tests and the documentation with Nix: the outputs
+  `dev-tests`, `release-tests` and `docs` that `haskell-dev --nix` builds.
+  The test suite is now named `spec`, the name `haskell-dev test` runs.
+
 ### Changed
 - CI runs through the workflow that the Haskell packages of jprupp share in
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
