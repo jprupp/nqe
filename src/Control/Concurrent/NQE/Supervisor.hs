@@ -124,7 +124,7 @@ data SupervisorMessage
       !Child
       !(Listen ())
 
--- | Alias for supervisor process. Since it is a 'Process', it can be stopped by
+-- | Alias for supervisor process. Since it is a t'Process', it can be stopped by
 -- cancelling 'getProcessAsync', which also cancels all its children.
 type Supervisor = Process SupervisorMessage
 

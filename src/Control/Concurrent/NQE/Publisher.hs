@@ -95,14 +95,14 @@ instance Hashable (Subscriber msg) where
 -- directly; use 'subscribe', 'unsubscribe' and 'publish' instead.
 data PublisherMessage msg
   = -- | add a 'Listen' action to the subscriber list, and reply with the
-    -- resulting 'Subscriber' handle
+    -- resulting t'Subscriber' handle
     Subscribe !(Listen msg) !(Listen (Subscriber msg))
   | -- | remove a subscriber from the list
     Unsubscribe !(Subscriber msg)
   | -- | forward a message to every subscriber
     Event msg
 
--- | Alias for a publisher process. Since it is a 'Process', it can be stopped
+-- | Alias for a publisher process. Since it is a t'Process', it can be stopped
 -- by cancelling its 'getProcessAsync' handle.
 type Publisher msg = Process (PublisherMessage msg)
 
@@ -143,7 +143,7 @@ withSubscription pub f = do
 subscribe :: Publisher msg -> Listen msg -> IO (Subscriber msg)
 subscribe pub sub = Subscribe sub `query` pub
 
--- | Stop listening to events from a publisher. Must provide 'Subscriber' that
+-- | Stop listening to events from a publisher. Must provide t'Subscriber' that
 -- was returned from corresponding 'subscribe' action.
 unsubscribe :: Publisher msg -> Subscriber msg -> IO ()
 unsubscribe pub sub = Unsubscribe sub `send` pub

@@ -15,7 +15,7 @@
 -- This is the core of the NQE library. It is composed of code to deal with
 -- processes and mailboxes. Processes represent concurrent threads that receive
 -- messages via a mailbox, also referred to as a channel. NQE is inspired by
--- Erlang/OTP and it stands for “Not Quite Erlang”. A process is analogous to an
+-- Erlang\/OTP and it stands for “Not Quite Erlang”. A process is analogous to an
 -- actor in Scala, or an object in the original (Alan Kay) sense of the word. To
 -- implement synchronous communication NQE makes use of 'STM' actions embedded in
 -- asynchronous messages.
@@ -46,8 +46,8 @@
 --   'TMVar' for 'query', a queue for a stream of replies, or nowhere at all.
 --   The receiver does not need to know.
 --
--- * __Sending and receiving are separate capabilities.__ An 'Inbox' can receive;
---   a 'Mailbox' can only send. Handing out a 'Mailbox' lets other threads talk to
+-- * __Sending and receiving are separate capabilities.__ An t'Inbox' can receive;
+--   a t'Mailbox' can only send. Handing out a t'Mailbox' lets other threads talk to
 --   a process without being able to steal its messages.
 --
 -- * __Bounded channels give back-pressure.__ A fast producer writing to a
@@ -73,19 +73,19 @@
 --
 -- = Overview
 --
--- * An 'Inbox' is the receiving end of a channel. Only the process that owns it
+-- * An t'Inbox' is the receiving end of a channel. Only the process that owns it
 --   should read from it.
--- * A 'Mailbox' is the sending end of the same channel. It can be shared freely
+-- * A t'Mailbox' is the sending end of the same channel. It can be shared freely
 --   with any thread that needs to talk to the process.
--- * A 'Process' bundles the 'Async' handle of a running thread together with its
---   'Mailbox'.
+-- * A t'Process' bundles the 'Async' handle of a running thread together with its
+--   t'Mailbox'.
 --
 -- Channels can be unbounded ('newInbox') or bounded ('newBoundedInbox'). Sending
 -- to a full bounded channel blocks until there is space.
 --
 -- = Synchronous requests
 --
--- Request/response communication is done by embedding a 'Listen' action in a
+-- Request\/response communication is done by embedding a 'Listen' action in a
 -- message. The receiving process runs the action to deliver its reply. The
 -- 'query' family of functions takes care of creating the reply variable and
 -- waiting on it:
@@ -94,7 +94,7 @@
 -- data Ping = Ping ('Listen' Pong)
 -- data Pong = Pong
 --
--- pongServer :: 'Inbox' Ping -> IO ()
+-- pongServer :: t'Inbox' Ping -> IO ()
 -- pongServer inbox = forever $ do
 --     Ping reply <- 'receive' inbox
 --     atomically (reply Pong)
@@ -117,7 +117,7 @@ import System.Timeout (timeout)
 -- | 'STM' function that receives an event and does something with it.
 --
 -- This is typically used as a callback embedded in a message so that the
--- receiver can reply to the sender, or by a 'Control.Concurrent.NQE.Publisher'
+-- receiver can reply to the sender, or by the "Control.Concurrent.NQE.Publisher"
 -- to forward events to subscribers. Because it runs in 'STM' it must not block
 -- for long, and should normally just write to a 'TMVar', 'TQueue' or similar.
 --
@@ -128,12 +128,12 @@ type Listen a = a -> STM ()
 
 -- | Channel that only allows messages to be sent to it.
 --
--- A 'Mailbox' hides the underlying channel implementation, so that any type
+-- A t'Mailbox' hides the underlying channel implementation, so that any type
 -- with an 'OutChan' instance can be used. Each mailbox carries a 'Unique'
 -- identifier, which is used for its 'Eq' and 'Hashable' instances. Two
 -- mailboxes are equal if and only if they point to the same channel.
 --
--- Obtain one from an 'Inbox' using 'inboxToMailbox', or create a pair with
+-- Obtain one from an t'Inbox' using 'inboxToMailbox', or create a pair with
 -- 'newMailbox'.
 --
 -- The point of a separate send-only type is the principle of least authority:
@@ -149,12 +149,12 @@ data Mailbox msg
 
 -- | Channel that allows to send or receive messages.
 --
--- An 'Inbox' is the receiving end of a channel and should be owned by a single
--- process. Like 'Mailbox', it carries a 'Unique' identifier used for equality.
+-- An t'Inbox' is the receiving end of a channel and should be owned by a single
+-- process. Like t'Mailbox', it carries a 'Unique' identifier used for equality.
 -- Create one with 'newInbox', 'newBoundedInbox' or 'wrapChannel'.
 --
 -- An inbox is the private end of a process. Keep it inside the process and
--- share the 'Mailbox' made from it with 'inboxToMailbox'.
+-- share the t'Mailbox' made from it with 'inboxToMailbox'.
 data Inbox msg
   = forall mbox.
     (OutChan mbox, InChan mbox) =>
@@ -172,9 +172,9 @@ instance Eq (Inbox msg) where
     where
       f (Inbox _ u) = u
 
--- | 'Async' handle and 'Mailbox' for a process.
+-- | 'Async' handle and t'Mailbox' for a process.
 --
--- A 'Process' is an instance of 'OutChan', so messages can be sent to it
+-- A t'Process' is an instance of 'OutChan', so messages can be sent to it
 -- directly using 'send' or 'query'. Use 'getProcessAsync' to wait for the
 -- process or cancel it.
 data Process msg = Process
@@ -185,12 +185,12 @@ data Process msg = Process
   }
   deriving (Eq)
 
--- | Class for implementation of an 'Inbox'.
+-- | Class for implementation of an t'Inbox'.
 --
--- Instances are provided for 'TQueue', 'TBQueue' and 'Inbox'.
+-- Instances are provided for 'TQueue', 'TBQueue' and t'Inbox'.
 --
 -- The classes exist so that the same functions work on raw STM queues, on
--- 'Inbox' and 'Mailbox', and on 'Process' handles. They are the extension point
+-- t'Inbox' and t'Mailbox', and on t'Process' handles. They are the extension point
 -- for other channel types.
 class InChan mbox where
   -- | Are there messages queued?
@@ -202,10 +202,10 @@ class InChan mbox where
   -- | Put a message in the mailbox such that it is received next.
   requeueSTM :: msg -> mbox msg -> STM ()
 
--- | Class for implementation of a 'Mailbox'.
+-- | Class for implementation of a t'Mailbox'.
 --
--- Instances are provided for 'TQueue', 'TBQueue', 'Mailbox', 'Inbox' and
--- 'Process'.
+-- Instances are provided for 'TQueue', 'TBQueue', t'Mailbox', t'Inbox' and
+-- t'Process'.
 class OutChan mbox where
   -- | Is this bounded channel full? Always 'False' for unbounded channels.
   mailboxFullSTM :: mbox msg -> STM Bool
@@ -257,20 +257,20 @@ instance Hashable (Mailbox msg) where
   hashWithSalt i (Mailbox _ u) = hashWithSalt i u
   hash (Mailbox _ u) = hash u
 
--- | Get a send-only 'Mailbox' for an 'Inbox'.
+-- | Get a send-only t'Mailbox' for an t'Inbox'.
 inboxToMailbox :: Inbox msg -> Mailbox msg
 inboxToMailbox (Inbox m u) = Mailbox m u
 
--- | Wrap a channel in an 'Inbox'. A fresh 'Unique' identifier is generated, so
--- wrapping the same channel twice yields two 'Inbox' values that are not equal.
+-- | Wrap a channel in an t'Inbox'. A fresh 'Unique' identifier is generated, so
+-- wrapping the same channel twice yields two t'Inbox' values that are not equal.
 wrapChannel :: (InChan mbox, OutChan mbox) => mbox msg -> IO (Inbox msg)
 wrapChannel mbox = Inbox mbox <$> newUnique
 
--- | Create an unbounded 'Inbox' backed by a 'TQueue'.
+-- | Create an unbounded t'Inbox' backed by a 'TQueue'.
 newInbox :: IO (Inbox msg)
 newInbox = newTQueueIO >>= \c -> wrapChannel c
 
--- | Create an 'Inbox' backed by a 'TBQueue' with an upper bound on the number
+-- | Create an t'Inbox' backed by a 'TBQueue' with an upper bound on the number
 -- of queued messages. Senders block while the inbox is full.
 --
 -- Prefer a bounded inbox whenever the producer can outpace the consumer, such
@@ -392,8 +392,8 @@ requeueListSTM xs mbox = mapM_ (`requeueSTM` mbox) xs
 -- background process once the function returns. Background process exceptions
 -- are re-thrown in the current thread.
 --
--- The process receives the 'Inbox' of a newly-created unbounded channel. The
--- function receives the corresponding 'Process' handle. The background thread is
+-- The process receives the t'Inbox' of a newly-created unbounded channel. The
+-- function receives the corresponding t'Process' handle. The background thread is
 -- linked to the current one, so if it throws, the exception is re-thrown here
 -- wrapped in t'ExceptionInLinkedThread'.
 --
@@ -405,7 +405,7 @@ withProcess p f = do
   (i, m) <- newMailbox
   withAsync (p i) (\a -> link a >> f (Process a m))
 
--- | Run a process in the background and return the 'Process' handle. Background
+-- | Run a process in the background and return the t'Process' handle. Background
 -- process exceptions are re-thrown in the current thread.
 --
 -- Unlike 'withProcess', the process is not stopped automatically. Cancel it with
