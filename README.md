@@ -447,6 +447,26 @@ in `IO`; in a pipeline over another monad, use `transPipe liftIO`.
   exceptions through. `cancel` and the linking of threads work by throwing
   them, and a handler that swallows them leaves threads that cannot be stopped.
 
+## Building and testing
+
+Nix is the builder for everyday work, chosen in `haskell-dev.toml`. Stack and Cabal work too, and are tested before a release.
+
+**With Nix.**
+
+```sh
+nix build             # nqe: builds the library and runs its tests
+nix flake check       # the same, as the flake's check
+nix build .#docs      # the Haddock pages
+```
+
+`nix build` builds the library and runs its test suite in Nix's sandbox (nixpkgs' default `doCheck`): a failing test fails the build. To use the package from another flake, add `inputs.nqe.url = "github:jprupp/nqe";` and take `nqe.packages.${system}.default`. `flake.nix` names the project's binary cache, `https://packages.haskoin.com/nix`; Nix uses it only for a user it trusts, or with `--accept-flake-config`. Nix sees only the files that git knows: `git add -N` a new file before a build.
+
+**With Stack.** `stack build` and `stack test`, on the snapshot of `stack.yaml`.
+
+**With Cabal.** `cabal build` and `cabal test`: the `.cabal` file is in the repository (generated from `package.yaml` by hpack).
+
+**The project's own checks** run on Nix, because `haskell-dev.toml` says `builder = "nix"`: `haskell-dev test` and `haskell-dev docs` of [haskell-dev](https://github.com/jprupp/tools) build with Nix, run the tests and check the comments. `--stack` or `--cabal` on the command line runs them with Stack or Cabal instead.
+
 ## Development
 
 ```sh
@@ -457,16 +477,6 @@ stack build                        # build the library
 stack test                         # run the tests
 stack haddock --no-haddock-deps    # build the API documentation
 ```
-
-**With Nix.** `haskell-dev test --nix` and `haskell-dev docs --nix`
-([jprupp/tools](https://github.com/jprupp/tools)) build the outputs
-`dev-tests` (`release-tests` with `--release`) and `docs` of `flake.nix`
-with `nix build`, then run the tests from the checkout and check the
-pages. The flake takes GHC and the libraries from the
-nixpkgs of haskoin-store's flake. Nix builds only the files that git
-knows: `git add -N` a new module first. The project's binary cache,
-which `flake.nix` names, serves only a machine that trusts it
-(haskoin-store's `docs/nix.md`, "The binary cache for development").
 
 `cabal build` and `cabal test` work too.
 
