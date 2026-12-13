@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-
 -- |
 -- Module      : Control.Concurrent.NQE.Publisher
 -- Copyright   : Haskoin Developers
@@ -149,7 +147,7 @@ unsubscribe :: Publisher msg -> Subscriber msg -> IO ()
 unsubscribe pub sub = Unsubscribe sub `send` pub
 
 -- | Start a publisher in the background and pass it to a function. The
--- publisher will be stopped when the function function returns.
+-- publisher will be stopped when the function returns.
 withPublisher :: (Publisher msg -> IO a) -> IO a
 withPublisher = withProcess publisherProcess
 

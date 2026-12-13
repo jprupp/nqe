@@ -7,7 +7,7 @@ author: JP Rupp
 maintainer: jprupp@protonmail.ch
 license: MIT
 license-file: LICENSE
-github: xenog/nqe
+github: jprupp/nqe
 extra-source-files:
   - README.md
   - CHANGELOG.md
@@ -19,7 +19,6 @@ dependencies:
 library:
   source-dirs: src
   dependencies:
-    - containers
     - hashable
     - unique
 tests:
@@ -31,10 +30,5 @@ tests:
       - -rtsopts
       - -with-rtsopts=-N
     dependencies:
-      - bytestring
-      - conduit-extra
-      - exceptions
       - hspec
       - nqe
-      - stm-conduit
-      - text

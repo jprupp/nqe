@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   The test suite is now named `spec`, the name `haskell-dev test` runs.
 
 ### Changed
+- `conduitMailbox` no longer needs `Typeable msg`, which nothing used.
+- The package's homepage, bug tracker and source repository are those of
+  jprupp/nqe, where the repository lives now.
+- The library no longer depends on `containers`, which it did not use, nor
+  the tests on `bytestring`, `conduit-extra`, `exceptions`, `stm-conduit` and
+  `text`; CI and `stack.yaml` no longer install zlib, which only
+  `conduit-extra` needed.
+- The Haddock and the README describe the current design only; the README no
+  longer names haskoin-node, which is retired.
 - CI runs through the workflow that the Haskell packages of jprupp share in
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
   `stack.yaml` for local paths (`check-stack-paths`) and the cache of the

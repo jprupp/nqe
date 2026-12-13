@@ -13,5 +13,3 @@ on:
 jobs:
   stack:
     uses: jprupp/tools/.github/workflows/haskell-stack.yml@master
-    with:
-      apt-packages: zlib1g-dev

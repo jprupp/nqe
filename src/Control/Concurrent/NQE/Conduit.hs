@@ -1,7 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-
 -- |
 -- Module      : Control.Concurrent.NQE.Conduit
 -- Copyright   : Haskoin Developers
@@ -15,7 +11,6 @@ module Control.Concurrent.NQE.Conduit where
 
 import Conduit
 import Control.Concurrent.NQE.Process
-import Data.Typeable
 
 -- | Consumes messages from a 'Conduit' and sends them to a channel.
 --
@@ -34,7 +29,7 @@ import Data.Typeable
 -- Like the rest of NQE it runs in 'IO'. In a pipeline over another monad,
 -- change its monad with @'transPipe' 'liftIO'@.
 conduitMailbox ::
-  (OutChan mbox, Typeable msg) =>
+  (OutChan mbox) =>
   mbox msg ->
   ConduitT msg o IO ()
 conduitMailbox mbox = awaitForever (liftIO . (`send` mbox))
