@@ -9,31 +9,27 @@ and this project adheres to the
 
 ### Added
 
-- `flake.nix`, for the tests and the documentation with Nix: the package,
-  whose build runs the tests, and a development shell (`nix develop`), in
-  which `haskell-dev --nix` runs Cabal without Hackage.
-  The test suite is now named `spec`, the name `haskell-dev test` runs.
+- `flake.nix`: the package (its build runs the tests) and a development shell
+  (`nix develop`) for Cabal without Hackage.
 
 ### Changed
-- The package builds with `-Wall`; the tests no longer import `conduit`, which
-  is a dependency of the library only.
-- The boilerplate `Setup.hs` is gone (the build type is Simple), and `.gitignore`
-  lists only what this build produces.
+
+- The test suite is named `spec`, the name `haskell-dev test` runs.
+- The package builds with `-Wall`.
+- `Setup.hs` is gone (the build type is Simple); `.gitignore` lists only what
+  this build produces.
 - `conduitMailbox` no longer needs `Typeable msg`, which nothing used.
-- The package's homepage, bug tracker and source repository are those of
-  jprupp/nqe, where the repository lives now.
-- The library no longer depends on `containers`, which it did not use, nor
-  the tests on `bytestring`, `conduit-extra`, `exceptions`, `stm-conduit` and
-  `text`; CI and `stack.yaml` no longer install zlib, which only
-  `conduit-extra` needed.
-- The Haddock and the README describe the current design only; the README no
-  longer names haskoin-node, which is retired.
-- CI runs through the workflow that the Haskell packages of jprupp share in
+- The homepage, bug tracker and repository are those of jprupp/nqe.
+- The library no longer depends on `containers`, which it did not use. The tests
+  no longer depend on `bytestring`, `conduit`, `conduit-extra`, `exceptions`,
+  `stm-conduit` and `text`, and CI and `stack.yaml` no longer install zlib,
+  which only `conduit-extra` needed.
+- The Haddock and the README describe the current design only.
+- CI runs through the workflow shared by jprupp's Haskell packages in
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
   `stack.yaml` for local paths (`check-stack-paths`).
-- The test of two children that crash under `IgnoreGraceful` goes: the
-  test of one child that crashes runs the same re-throw, and the test of
-  monitoring has two children that crash.
+- The test of two children that crash under `IgnoreGraceful` goes: the test of
+  one child that crashes runs the same re-throw.
 
 ## 0.7.0 - 2026-11-15
 ### Changed
