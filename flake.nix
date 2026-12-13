@@ -23,13 +23,9 @@
       perSystem = lib.genAttrs systems (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          hl = pkgs.haskell.lib.compose;
           # what nixpkgs lacks of stack.yaml, and the package itself
           overlay = final: prev:
             let
-              hackage = pkg: ver: sha256: final.callHackageDirect { inherit pkg ver sha256; } { };
-              # a revision of Hackage: the hash of the revised .cabal
-              revised = revision: cabal: hl.overrideCabal { inherit revision; editedCabalFile = cabal; };
               c = { };
             in {
               # Nix runs the tests of the package in its build (doCheck, the

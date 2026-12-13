@@ -1,35 +1,10 @@
 dist
 dist-*
-cabal-dev
 *.o
 *.hi
-*.chi
-*.chs.h
-*.dyn_o
-*.dyn_hi
-.hpc
-.hsenv
-.cabal-sandbox/
-cabal.sandbox.config
-*.prof
-*.aux
-*.hp
-*.eventlog
-.stack-work/
-cabal.project.local
-
-## Vim
-# swap
-[._]*.s[a-v][a-z]
-[._]*.sw[a-p]
-[._]s[a-v][a-z]
-[._]sw[a-p]
-# session
-Session.vim
-# temporary
-.netrwhist
 *~
-# auto-generated tag files
-tags
-.haskell-dev/
+.stack-work/
 .stack-work-docs/
+.haskell-dev/
+cabal.project.local
+.ghc.environment.*

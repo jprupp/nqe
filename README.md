@@ -165,7 +165,6 @@ dependencies:
 
 `stm` is there for `atomically`, which you need to run a `Listen` callback.
 
-
 If your Stack resolver does not include NQE, or has an older version, add it
 to `stack.yaml`:
 
@@ -299,8 +298,8 @@ With `KillAll`, the first worker to finish would stop the counter too, and
 
 `InChan` and `OutChan` are the classes for receiving and sending. `TQueue`,
 `TBQueue` and `Inbox` have both instances, `Mailbox` and `Process` only
-`OutChan`, so `send` works on all of them and `receive` on the first three. `wrapChannel` turns any channel with
-both instances into an `Inbox`.
+`OutChan`, so `send` works on all of them and `receive` on the first three.
+`wrapChannel` turns any channel with both instances into an `Inbox`.
 
 Mailboxes and inboxes carry a unique identifier. Two of them are equal when
 they point at the same channel, and they can be keys in a `HashMap`.

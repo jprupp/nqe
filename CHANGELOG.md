@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   The test suite is now named `spec`, the name `haskell-dev test` runs.
 
 ### Changed
+- The boilerplate `Setup.hs` is gone (the build type is Simple), and `.gitignore`
+  lists only what this build produces.
 - `conduitMailbox` no longer needs `Typeable msg`, which nothing used.
 - The package's homepage, bug tracker and source repository are those of
   jprupp/nqe, where the repository lives now.
