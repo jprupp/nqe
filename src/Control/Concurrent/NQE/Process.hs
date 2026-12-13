@@ -1,8 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 
 -- |
 -- Module      : Control.Concurrent.NQE.Process
@@ -59,13 +55,10 @@
 --   it rather than disappearing.
 --
 -- * __Plain 'IO'.__ Every action runs in 'IO' or 'STM', on top of the ordinary
---   @stm@, @async@ and @base@ libraries. Versions before 0.7.0 were polymorphic
---   in the monad, so that processes could be written directly in a @ReaderT@
---   or @LoggingT@ stack. That cost a dependency, constraints on every
---   signature and exception rules that differ from those of @base@. A
---   concrete monad is easier to read and to reason about, and a program that
---   keeps a transformer stack can still run it inside the 'IO' action that it
---   hands to 'withProcess'.
+--   @stm@, @async@ and @base@ libraries. A concrete monad keeps the signatures
+--   short and the exception rules those of @base@, and a program that keeps a
+--   transformer stack can run it inside the 'IO' action that it hands to
+--   'withProcess'.
 --
 -- * __Not quite Erlang.__ There is no distribution, no process registry, no
 --   hot code loading and no automatic restarts. Those features cost a lot of

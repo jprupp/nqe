@@ -28,6 +28,7 @@ Everything is built on [stm](https://hackage.haskell.org/package/stm) and
 - [Usage guide](#usage-guide)
 - [Module overview](#module-overview)
 - [Things to watch out for](#things-to-watch-out-for)
+- [Building and testing](#building-and-testing)
 - [Development](#development)
 - [Related projects](#related-projects)
 - [License](#license)
@@ -50,10 +51,9 @@ Haskell already has the raw materials for this: cheap threads, STM and the
 `async` package. What it lacks is a shared vocabulary. Every project ends up
 writing its own request/reply helpers, its own "run this thread and make sure
 it dies with me", its own broadcast channel. NQE is that vocabulary, kept small
-on purpose. It was written to structure
-[haskoin-node](https://github.com/jprupp/haskoin-node) and
-[haskoin-store](https://github.com/jprupp/haskoin-store), where peers, the
-header chain, the block importer and the cache are all NQE processes.
+on purpose. It was written for
+[haskoin-store](https://github.com/jprupp/haskoin-store), whose components
+announce events to each other through NQE publishers.
 
 Use NQE when your program is naturally a set of long-lived components that
 talk to each other: network services, nodes, pipelines, background workers. If
@@ -298,8 +298,8 @@ With `KillAll`, the first worker to finish would stop the counter too, and
 ### Channels
 
 `InChan` and `OutChan` are the classes for receiving and sending. `TQueue`,
-`TBQueue`, `Inbox`, `Mailbox` and `Process` have instances, so `send`,
-`receive` and friends work on all of them. `wrapChannel` turns any channel with
+`TBQueue` and `Inbox` have both instances, `Mailbox` and `Process` only
+`OutChan`, so `send` works on all of them and `receive` on the first three. `wrapChannel` turns any channel with
 both instances into an `Inbox`.
 
 Mailboxes and inboxes carry a unique identifier. Two of them are equal when
@@ -441,8 +441,7 @@ in `IO`; in a pipeline over another monad, use `transPipe liftIO`.
   limit.
 - Everything runs in `IO`. From a `ReaderT` or `LoggingT` stack, call NQE with
   `liftIO`, and run the stack again inside the `IO` action that you give to
-  `withProcess`, `addChild` and the like. Versions before 0.7.0 did this for
-  you; the [changelog](CHANGELOG.md) says how to migrate.
+  `withProcess`, `addChild` and the like.
 - Do not catch `SomeException` around NQE calls without letting asynchronous
   exceptions through. `cancel` and the linking of threads work by throwing
   them, and a handler that swallows them leaves threads that cannot be stopped.
@@ -474,13 +473,10 @@ nix develop -c cabal haddock   # the Haddock pages
 ```sh
 git clone https://github.com/jprupp/nqe.git
 cd nqe
-
-stack build                        # build the library
-stack test                         # run the tests
-stack haddock --no-haddock-deps    # build the API documentation
 ```
 
-`cabal build` and `cabal test` work too.
+[Building and testing](#building-and-testing) says how to build the library,
+run the tests and build the API documentation.
 
 `package.yaml` is the source of the package description. Change it rather than
 `nqe.cabal`, which [hpack](https://github.com/sol/hpack) generates.
@@ -499,10 +495,8 @@ Pull requests are welcome.
 
 ## Related projects
 
-- [haskoin-node](https://github.com/jprupp/haskoin-node) is a Bitcoin
-  peer-to-peer node built from NQE processes and supervisors.
 - [haskoin-store](https://github.com/jprupp/haskoin-store) is a block chain
-  indexer that uses NQE for its block store and cache writer.
+  indexer that uses NQE publishers to announce events between its components.
 
 ## License
 

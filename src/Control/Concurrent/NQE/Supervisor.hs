@@ -1,9 +1,3 @@
-{-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE Rank2Types #-}
-
 -- |
 -- Module      : Control.Concurrent.NQE.Supervisor
 -- Copyright   : Haskoin Developers
@@ -49,12 +43,10 @@
 --
 -- * __A child can always be stopped.__ A child starts with asynchronous
 --   exceptions unmasked, whatever the state of the thread that added it and
---   of the supervisor that forks it. Before 0.7.0 a child inherited the
---   mask under which the supervisor registers it, and could be interrupted
---   only where it blocked: one that computed in a loop without blocking
---   could not be cancelled, nor leave its own 'System.Timeout.timeout', and
---   held up 'removeChild' and its supervisor for good. A child that needs to
---   be masked for a while says so itself, with 'Control.Exception.mask'.
+--   of the supervisor that forks it, so one that computes in a loop without
+--   blocking can still be cancelled or leave its own
+--   'System.Timeout.timeout'. A child that needs to be masked for a while says
+--   so itself, with 'Control.Exception.mask'.
 --
 -- * __A dead child is an error, however it died.__ 'KillAll' and
 --   'IgnoreGraceful' re-throw the exception that stopped a child. An
@@ -303,7 +295,7 @@ startChild state ch = mask_ $ do
   atomically $ modifyTVar' state (a :)
   return a
 
--- | Internal fuction to stop a child process.
+-- | Internal function to stop a child process.
 stopChild :: TVar [Child] -> Child -> IO ()
 stopChild state a = mask_ $ do
   isChild <-
