@@ -112,7 +112,7 @@ publish = send . Event
 publishSTM :: msg -> Publisher msg -> STM ()
 publishSTM = sendSTM . Event
 
--- | Create a mailbox, subscribe it to a publisher and pass it to the supplied
+-- | Create an inbox, subscribe it to a publisher and pass it to the supplied
 -- function. End subscription when function returns, even if it throws an
 -- exception. The inbox is unbounded, so the caller should consume messages from
 -- it regularly to avoid unbounded memory growth.
@@ -139,8 +139,8 @@ withSubscription pub f = do
 subscribe :: Publisher msg -> Listen msg -> IO (Subscriber msg)
 subscribe pub sub = Subscribe sub `query` pub
 
--- | Stop listening to events from a publisher. Must provide t'Subscriber' that
--- was returned from corresponding 'subscribe' action.
+-- | Stop listening to events from a publisher. Takes the t'Subscriber' that
+-- the corresponding 'subscribe' returned.
 unsubscribe :: Publisher msg -> Subscriber msg -> IO ()
 unsubscribe pub sub = Unsubscribe sub `send` pub
 

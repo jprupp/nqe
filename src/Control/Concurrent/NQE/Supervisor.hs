@@ -100,7 +100,7 @@ import Data.List
 -- | Alias for child action to be executed asynchronously by supervisor.
 type ChildAction = IO ()
 
--- | Thread handler for child. Returned by 'addChild' and used to remove the
+-- | Thread handle of a child. Returned by 'addChild' and used to remove the
 -- child with 'removeChild', or to identify it in a 'Notify' callback.
 type Child = Async ()
 
@@ -166,7 +166,7 @@ instance Show AsyncChildException where
 instance Exception AsyncChildException where
   displayException (AsyncChildException e) = displayException e
 
--- | Run a supervisor asynchronously and pass its mailbox to a function.
+-- | Run a supervisor asynchronously and pass its handle to a function.
 -- Supervisor will be stopped along with all its children when the function
 -- ends.
 withSupervisor :: Strategy -> (Supervisor -> IO a) -> IO a

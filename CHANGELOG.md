@@ -28,8 +28,8 @@ and this project adheres to the
 - CI runs through the workflow shared by jprupp's Haskell packages in
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
   `stack.yaml` for local paths (`check-stack-paths`).
-- The test of two children that crash under `IgnoreGraceful` goes: the test of
-  one child that crashes runs the same re-throw.
+- The test of two children that crash under `IgnoreGraceful` is gone: the test
+  of one child that crashes covers the same re-throw.
 
 ## 0.7.0 - 2026-11-15
 ### Changed

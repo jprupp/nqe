@@ -8,7 +8,7 @@
 --
 -- This is the core of the NQE library. It is composed of code to deal with
 -- processes and mailboxes. Processes represent concurrent threads that receive
--- messages via a mailbox, also referred to as a channel. NQE is inspired by
+-- messages in an inbox, the receiving end of a channel. NQE is inspired by
 -- Erlang\/OTP and it stands for “Not Quite Erlang”. A process is analogous to an
 -- actor in Scala, or an object in the original (Alan Kay) sense of the word. To
 -- implement synchronous communication NQE makes use of 'STM' actions embedded in
@@ -122,7 +122,7 @@ type Listen a = a -> STM ()
 -- A t'Mailbox' hides the underlying channel implementation, so that any type
 -- with an 'OutChan' instance can be used. Each mailbox carries a 'Unique'
 -- identifier, which is used for its 'Eq' and 'Hashable' instances. Two
--- mailboxes are equal if and only if they point to the same channel.
+-- mailboxes are equal if and only if they come from the same t'Inbox'.
 --
 -- Obtain one from an t'Inbox' using 'inboxToMailbox', or create a pair with
 -- 'newMailbox'.
@@ -138,7 +138,7 @@ data Mailbox msg
       !(mbox msg)
       !Unique
 
--- | Channel that allows to send or receive messages.
+-- | Channel that can both send and receive messages.
 --
 -- An t'Inbox' is the receiving end of a channel and should be owned by a single
 -- process. Like t'Mailbox', it carries a 'Unique' identifier used for equality.
@@ -304,8 +304,8 @@ query f m = do
   f (putTMVar r) `send` m
   atomically $ takeTMVar r
 
--- | Do a 'query' but timeout after @u@ microseconds. Return 'Nothing' if
--- timeout reached.
+-- | Do a 'query' but time out after @u@ microseconds. Return 'Nothing' if
+-- the timeout is reached.
 queryU ::
   (OutChan mbox) =>
   Int ->
@@ -314,8 +314,8 @@ queryU ::
   IO (Maybe response)
 queryU u f m = timeout u (query f m)
 
--- | Do a 'query' but timeout after @s@ seconds. Return 'Nothing' if
--- timeout reached.
+-- | Do a 'query' but time out after @s@ seconds. Return 'Nothing' if
+-- the timeout is reached.
 queryS ::
   (OutChan mbox) =>
   Int ->
@@ -336,7 +336,7 @@ receiveMatch :: (InChan mbox) => mbox msg -> (msg -> Maybe a) -> IO a
 receiveMatch mbox = atomically . receiveMatchSTM mbox
 
 -- | Like 'receiveMatch' but with a timeout set at @u@ microseconds. Returns
--- 'Nothing' if timeout is reached.
+-- 'Nothing' if the timeout is reached.
 receiveMatchU ::
   (InChan mbox) =>
   Int ->
@@ -346,7 +346,7 @@ receiveMatchU ::
 receiveMatchU u mbox f = timeout u $ receiveMatch mbox f
 
 -- | Like 'receiveMatch' but with a timeout set at @s@ seconds. Returns
--- 'Nothing' if timeout is reached.
+-- 'Nothing' if the timeout is reached.
 receiveMatchS ::
   (InChan mbox) =>
   Int ->

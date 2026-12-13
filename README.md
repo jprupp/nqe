@@ -103,7 +103,7 @@ throws, the exception is re-thrown in `main`.
   `Process` only the sending one. So `send` works on all of them and `receive`
   on the first three. `wrapChannel` turns any channel with both instances into
   an `Inbox`. Mailboxes and inboxes carry a unique identifier: two are equal
-  when they point at the same channel, and mailboxes and processes can be
+  when they come from the same inbox, and mailboxes and processes can be
   `HashMap` keys.
 - **Bounded inboxes give back-pressure.** Senders block while the inbox is
   full, so a fast producer cannot fill the memory.
