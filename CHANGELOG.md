@@ -8,8 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 
-- `flake.nix`, for the tests and the documentation with Nix: the outputs
-  `dev-tests`, `release-tests` and `docs` that `haskell-dev --nix` builds.
+- `flake.nix`, for the tests and the documentation with Nix: the package,
+  whose build runs the tests, and a development shell (`nix develop`), in
+  which `haskell-dev --nix` runs Cabal without Hackage.
   The test suite is now named `spec`, the name `haskell-dev test` runs.
 
 ### Changed

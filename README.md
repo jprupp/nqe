@@ -456,7 +456,9 @@ Nix is the builder for everyday work, chosen in `haskell-dev.toml`. Stack and Ca
 ```sh
 nix build             # nqe: builds the library and runs its tests
 nix flake check       # the same, as the flake's check
-nix build .#docs      # the Haddock pages
+nix develop           # a shell: GHC with every dependency, cabal-install, hpack
+nix develop -c cabal test      # build and test with Cabal in it, offline
+nix develop -c cabal haddock   # the Haddock pages
 ```
 
 `nix build` builds the library and runs its test suite in Nix's sandbox (nixpkgs' default `doCheck`): a failing test fails the build. To use the package from another flake, add `inputs.nqe.url = "github:jprupp/nqe";` and take `nqe.packages.${system}.default`. `flake.nix` names the project's binary cache, `https://packages.haskoin.com/nix`; Nix uses it only for a user it trusts, or with `--accept-flake-config`. Nix sees only the files that git knows: `git add -N` a new file before a build.
@@ -465,7 +467,7 @@ nix build .#docs      # the Haddock pages
 
 **With Cabal.** `cabal build` and `cabal test`: the `.cabal` file is in the repository (generated from `package.yaml` by hpack).
 
-**The project's own checks** run on Nix, because `haskell-dev.toml` says `builder = "nix"`: `haskell-dev test` and `haskell-dev docs` of [haskell-dev](https://github.com/jprupp/tools) build with Nix, run the tests and check the comments. `--stack` or `--cabal` on the command line runs them with Stack or Cabal instead.
+**The project's own checks** run on Nix, because `haskell-dev.toml` says `builder = "nix"`: `haskell-dev test` and `haskell-dev docs` of [haskell-dev](https://github.com/jprupp/tools) build with Cabal in the flake's development shell (`nix develop`), compiling only what changed, run the tests and check the comments. `--stack` or `--cabal` on the command line runs them with Stack or Cabal instead.
 
 ## Development
 
