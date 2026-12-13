@@ -5,6 +5,5 @@ dist-*
 *~
 .stack-work/
 .stack-work-docs/
-.haskell-dev/
 cabal.project.local
 .ghc.environment.*

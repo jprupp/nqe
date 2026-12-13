@@ -302,7 +302,8 @@ With `KillAll`, the first worker to finish would stop the counter too, and
 `wrapChannel` turns any channel with both instances into an `Inbox`.
 
 Mailboxes and inboxes carry a unique identifier. Two of them are equal when
-they point at the same channel, and they can be keys in a `HashMap`.
+they point at the same channel. Mailboxes and processes can be keys in a
+`HashMap`; inboxes can be compared.
 
 ### Synchronous requests
 
@@ -447,7 +448,8 @@ in `IO`; in a pipeline over another monad, use `transPipe liftIO`.
 
 ## Building and testing
 
-Nix is the builder for everyday work, chosen in `haskell-dev.toml`. Stack and Cabal work too, and are tested before a release.
+Nix is the builder for everyday work, chosen in `haskell-dev.toml`. Stack and
+Cabal work too, and are tested before a release.
 
 **With Nix.**
 
@@ -459,13 +461,25 @@ nix develop -c cabal test      # build and test with Cabal in it, offline
 nix develop -c cabal haddock   # the Haddock pages
 ```
 
-`nix build` builds the library and runs its test suite in Nix's sandbox (nixpkgs' default `doCheck`): a failing test fails the build. To use the package from another flake, add `inputs.nqe.url = "github:jprupp/nqe";` and take `nqe.packages.${system}.default`. `flake.nix` names the project's binary cache, `https://packages.haskoin.com/nix`; Nix uses it only for a user it trusts, or with `--accept-flake-config`. Nix sees only the files that git knows: `git add -N` a new file before a build.
+`nix build` builds the library and runs its test suite in Nix's sandbox
+(nixpkgs' default `doCheck`): a failing test fails the build. To use the package
+from another flake, add `inputs.nqe.url = "github:jprupp/nqe";` and take
+`nqe.packages.${system}.default`. `flake.nix` names the project's binary cache,
+`https://packages.haskoin.com/nix`; Nix uses it only for a user it trusts, or
+with `--accept-flake-config`. Nix sees only the files that git knows: `git add
+-N` a new file before a build.
 
 **With Stack.** `stack build` and `stack test`, on the snapshot of `stack.yaml`.
 
-**With Cabal.** `cabal build` and `cabal test`: the `.cabal` file is in the repository (generated from `package.yaml` by hpack).
+**With Cabal.** `cabal build` and `cabal test`: the `.cabal` file is in the
+repository (generated from `package.yaml` by hpack).
 
-**The project's own checks** run on Nix, because `haskell-dev.toml` says `builder = "nix"`: `haskell-dev test` and `haskell-dev docs` of [haskell-dev](https://github.com/jprupp/tools) build with Cabal in the flake's development shell (`nix develop`), compiling only what changed, run the tests and check the comments. `--stack` or `--cabal` on the command line runs them with Stack or Cabal instead.
+**The project's own checks** run on Nix, because `haskell-dev.toml` says
+`builder = "nix"`: `haskell-dev test` and `haskell-dev docs` of
+[haskell-dev](https://github.com/jprupp/tools) build with Cabal in the flake's
+development shell (`nix develop`), compiling only what changed, run the tests
+and check the comments. `--stack` or `--cabal` on the command line runs them
+with Stack or Cabal instead.
 
 ## Development
 

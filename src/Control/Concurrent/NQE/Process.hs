@@ -5,8 +5,6 @@
 -- Copyright   : Haskoin Developers
 -- License     : MIT
 -- Maintainer  : jprupp@protonmail.ch
--- Stability   : experimental
--- Portability : POSIX
 --
 -- This is the core of the NQE library. It is composed of code to deal with
 -- processes and mailboxes. Processes represent concurrent threads that receive
@@ -281,8 +279,8 @@ send msg = atomically . sendSTM msg
 receive :: (InChan mbox) => mbox msg -> IO msg
 receive mbox = receiveMatch mbox Just
 
--- | Send request to channel and wait for a response. The @request@ 'STM' action
--- will be created by this function.
+-- | Send request to channel and wait for a response. This function creates the
+-- reply action and passes it to your constructor.
 --
 -- The first argument is usually a data constructor that takes a 'Listen'
 -- callback as its last field. This function creates an empty 'TMVar', builds

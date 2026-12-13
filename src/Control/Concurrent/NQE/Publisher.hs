@@ -3,8 +3,6 @@
 -- Copyright   : Haskoin Developers
 -- License     : MIT
 -- Maintainer  : jprupp@protonmail.ch
--- Stability   : experimental
--- Portability : POSIX
 --
 -- A publisher is a process that forwards messages to subscribers. NQE publishers
 -- are simple, and do not implement filtering directly, although that can be done
@@ -76,7 +74,7 @@ import Data.Function
 import Data.Hashable
 import Data.List
 
--- | Handle of a subscriber to a process. Should be kept in order to
+-- | Handle of a subscriber to a publisher. Should be kept in order to
 -- unsubscribe. Subscribers are compared by a 'Unique' identifier assigned by the
 -- publisher when they subscribe.
 data Subscriber msg = Subscriber (Listen msg) Unique

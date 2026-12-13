@@ -3,8 +3,6 @@
 -- Copyright   : Haskoin Developers
 -- License     : MIT
 -- Maintainer  : jprupp@protonmail.ch
--- Stability   : experimental
--- Portability : POSIX
 --
 -- Mix NQE processes with conduits for easy concurrent IO.
 module Control.Concurrent.NQE.Conduit where

@@ -3,8 +3,6 @@
 -- Copyright   : Haskoin Developers
 -- License     : MIT
 -- Maintainer  : jprupp@protonmail.ch
--- Stability   : experimental
--- Portability : POSIX
 --
 -- Concurrency library inspired by Erlang\/OTP.
 --

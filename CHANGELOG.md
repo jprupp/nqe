@@ -2,7 +2,8 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
-and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+and this project adheres to the
+[Haskell Package Versioning Policy](https://pvp.haskell.org/).
 
 ## Unreleased
 
@@ -14,6 +15,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   The test suite is now named `spec`, the name `haskell-dev test` runs.
 
 ### Changed
+- The package builds with `-Wall`; the tests no longer import `conduit`, which
+  is a dependency of the library only.
 - The boilerplate `Setup.hs` is gone (the build type is Simple), and `.gitignore`
   lists only what this build produces.
 - `conduitMailbox` no longer needs `Typeable msg`, which nothing used.
@@ -27,8 +30,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   longer names haskoin-node, which is retired.
 - CI runs through the workflow that the Haskell packages of jprupp share in
   [jprupp/tools](https://github.com/jprupp/tools), with the check of
-  `stack.yaml` for local paths (`check-stack-paths`) and the cache of the
-  Nix build kept per release of nixpkgs.
+  `stack.yaml` for local paths (`check-stack-paths`).
 - The test of two children that crash under `IgnoreGraceful` goes: the
   test of one child that crashes runs the same re-throw, and the test of
   monitoring has two children that crash.

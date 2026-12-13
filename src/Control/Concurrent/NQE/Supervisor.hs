@@ -3,8 +3,6 @@
 -- Copyright   : Haskoin Developers
 -- License     : MIT
 -- Maintainer  : jprupp@protonmail.ch
--- Stability   : experimental
--- Portability : POSIX
 --
 -- Supervisors run and monitor processes, including other supervisors. A supervisor
 -- has a corresponding 'Strategy' that controls its behaviour if a child stops.
@@ -56,6 +54,8 @@
 --   supervisor itself had been cancelled, and 'link' would not report it to
 --   the thread that started the supervisor.
 --
+-- = Children
+--
 -- A child is any @IO ()@ action. It is started with 'addChild', which returns
 -- its 'Async' handle, and can be stopped with 'removeChild'. When the supervisor
 -- itself stops, all of its children are cancelled.
@@ -104,8 +104,7 @@ type ChildAction = IO ()
 -- child with 'removeChild', or to identify it in a 'Notify' callback.
 type Child = Async ()
 
--- | Send this message to a supervisor to add or remove a child. Normally these
--- messages are sent using 'addChild' and 'removeChild'.
+-- | The messages a supervisor takes. Use 'addChild' and 'removeChild'.
 data SupervisorMessage
   = -- | start a child and reply with its handle
     AddChild

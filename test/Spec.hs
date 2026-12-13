@@ -1,8 +1,5 @@
 {-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
-import Conduit
 import Control.Concurrent (threadDelay)
 import Control.Concurrent.Async
   ( AsyncCancelled (..),
@@ -78,15 +75,15 @@ main =
       it "all processes end without failure" $ do
         let action =
               withSupervisor KillAll $ \sup -> do
-                addChild sup dummy
-                addChild sup dummy
+                _ <- addChild sup dummy
+                _ <- addChild sup dummy
                 threadDelay $ 100 * 1000
         action `shouldReturn` ()
       it "one process crashes" $ do
         let action =
               withSupervisor IgnoreGraceful $ \sup -> do
-                addChild sup dummy
-                addChild sup (throwIO TestError1)
+                _ <- addChild sup dummy
+                _ <- addChild sup (throwIO TestError1)
                 threadDelay $ 500 * 1000
         action `shouldThrow` threadError testError1
       it "reports a child that was cancelled behind its back" $ do
@@ -117,8 +114,8 @@ main =
         (inbox, mailbox) <- newMailbox
         (t1, t2) <-
           withSupervisor (Notify ((`sendSTM` mailbox) . snd)) $ \sup -> do
-            addChild sup (throwIO TestError1)
-            addChild sup (throwIO TestError2)
+            _ <- addChild sup (throwIO TestError1)
+            _ <- addChild sup (throwIO TestError2)
             (,) <$> rcv inbox <*> rcv inbox
         t1 `shouldSatisfy` notifError testError
         t2 `shouldSatisfy` notifError testError
@@ -129,8 +126,8 @@ main =
         (inbox2, mbox2) <- newMailbox
         (msgs1, msgs2) <-
           withPublisher $ \pub -> do
-            subscribe pub (`sendSTM` mbox1)
-            subscribe pub (`sendSTM` mbox2)
+            _ <- subscribe pub (`sendSTM` mbox1)
+            _ <- subscribe pub (`sendSTM` mbox2)
             mapM_ ((`send` pub) . Event) msgs
             msgs1 <- replicateM 2 (receive inbox1)
             msgs2 <- replicateM 2 (receive inbox2)
@@ -138,7 +135,7 @@ main =
         msgs1 `shouldBe` msgs
         msgs2 `shouldBe` msgs
       it "subscribes for the length of a scope" $ do
-        (msg, after) <-
+        (msg, closed) <-
           withPublisher $ \pub -> do
             (inbox, msg) <-
               withSubscription pub $ \inbox -> do
@@ -150,7 +147,7 @@ main =
             _ <- subscribe pub (const (return ()))
             (,) msg <$> mailboxEmpty inbox
         msg `shouldBe` "hello"
-        after `shouldBe` True
+        closed `shouldBe` True
       it "drops messages when bounded queue full" $ do
         let msgs = words "hello world drop"
         let f mbox msg =
@@ -160,7 +157,7 @@ main =
         msgs' <-
           withPublisher $ \pub -> do
             inbox <- newBoundedInbox 2
-            subscribe pub (f (inboxToMailbox inbox))
+            _ <- subscribe pub (f (inboxToMailbox inbox))
             mapM_ ((`send` pub) . Event) msgs
             atomically $ check =<< mailboxFullSTM inbox
             threadDelay $ 250 * 1000

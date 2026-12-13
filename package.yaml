@@ -11,14 +11,15 @@ github: jprupp/nqe
 extra-source-files:
   - README.md
   - CHANGELOG.md
+ghc-options: -Wall
 dependencies:
   - async
   - base >=4.8 && <5
-  - conduit
   - stm
 library:
   source-dirs: src
   dependencies:
+    - conduit
     - hashable
     - unique
 tests:
