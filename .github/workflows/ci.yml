@@ -12,6 +12,7 @@ on:
 
 jobs:
   stack:
-    uses: jprupp/tools/.github/workflows/haskell-stack.yml@master
+    uses: jprupp/tools/.github/workflows/haskell-stack.yml@faster-ci
     with:
       werror: true
+      tools-ref: faster-ci
