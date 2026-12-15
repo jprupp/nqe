@@ -11,7 +11,9 @@ github: jprupp/nqe
 extra-source-files:
   - README.md
   - CHANGELOG.md
-ghc-options: -Wall
+ghc-options:
+  - -Wall
+  - -Wcompat
 dependencies:
   - async
   - base >=4.8 && <5
