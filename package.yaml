@@ -15,15 +15,15 @@ ghc-options:
   - -Wall
   - -Wcompat
 dependencies:
-  - async
+  - async < 2.3
   - base >=4.8 && <5
-  - stm
+  - stm < 2.6
 library:
   source-dirs: src
   dependencies:
-    - conduit
-    - hashable
-    - unique
+    - conduit < 1.4
+    - hashable < 1.6
+    - unique < 0.1
 tests:
   spec:
     main: Spec.hs
@@ -33,5 +33,5 @@ tests:
       - -rtsopts
       - -with-rtsopts=-N
     dependencies:
-      - hspec
+      - hspec < 2.12
       - nqe
