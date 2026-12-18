@@ -12,7 +12,7 @@
     # the nixpkgs of haskoin-store's flake, so that both share their builds
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # lib.haskellFlake, which makes the outputs
-    tools.url = "github:jprupp/tools/haskell-flake";
+    tools.url = "github:jprupp/tools";
   };
 
   outputs = { self, nixpkgs, tools }: tools.lib.haskellFlake {

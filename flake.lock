@@ -24,16 +24,15 @@
     },
     "tools": {
       "locked": {
-        "lastModified": 1797628792,
+        "lastModified": 1797630534,
         "narHash": "sha256-qmlKeG4c04pGHz94V7geiMhaR9hL1LPQj0uVopZaFwU=",
         "owner": "jprupp",
         "repo": "tools",
-        "rev": "b36d188d581c48603277cc171ee770aced9d3a14",
+        "rev": "a577845f7f3a732d5bfbdda51084109ede14b65c",
         "type": "github"
       },
       "original": {
         "owner": "jprupp",
-        "ref": "haskell-flake",
         "repo": "tools",
         "type": "github"
       }
