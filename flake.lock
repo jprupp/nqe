@@ -24,13 +24,12 @@
     },
     "tools": {
       "locked": {
-        "lastModified": 1797623345,
-        "narHash": "sha256-3RzGXdUKHqICvlRu+5BvSvjHilw4IcB90XKXTd3BZuo=",
-        "ref": "refs/heads/haskell-flake",
-        "rev": "7a37a66880943b305b4e8366066e295265c27076",
-        "revCount": 61,
-        "type": "git",
-        "url": "file:///home/jprupp/.cache/haskoin-work/wt/tools-haskell-flake"
+        "lastModified": 1797623372,
+        "narHash": "sha256-MiFTQ9W9Gs54xHD7vKdLYIb80zkT9F4S4JGJyYjmx+o=",
+        "owner": "jprupp",
+        "repo": "tools",
+        "rev": "59eadf136c9aea21e730f5806e2dfdd932d50a2e",
+        "type": "github"
       },
       "original": {
         "owner": "jprupp",
