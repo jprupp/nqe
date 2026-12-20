@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to the
 [Haskell Package Versioning Policy](https://pvp.haskell.org/).
 
+## Unreleased
+
+### Changed
+
+- No longer depends on `unique`: mailboxes, inboxes and subscribers carry a
+  `Data.Unique` from base, hashed with `hashUnique`.
+
 ## 0.7.1 - 2026-12-15
 
 ### Added

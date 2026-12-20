@@ -99,9 +99,9 @@ module Control.Concurrent.NQE.Process where
 
 import Control.Concurrent.Async
 import Control.Concurrent.STM
-import Control.Concurrent.Unique
 import Data.Function
 import Data.Hashable
+import Data.Unique
 import Numeric.Natural
 import System.Timeout (timeout)
 
@@ -245,8 +245,8 @@ instance Hashable (Process msg) where
   hash (Process _ m) = hash m
 
 instance Hashable (Mailbox msg) where
-  hashWithSalt i (Mailbox _ u) = hashWithSalt i u
-  hash (Mailbox _ u) = hash u
+  hashWithSalt i (Mailbox _ u) = hashWithSalt i (hashUnique u)
+  hash (Mailbox _ u) = hash (hashUnique u)
 
 -- | Get a send-only t'Mailbox' for an t'Inbox'.
 inboxToMailbox :: Inbox msg -> Mailbox msg

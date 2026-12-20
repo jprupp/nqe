@@ -67,12 +67,12 @@ where
 
 import Control.Concurrent.NQE.Process
 import Control.Concurrent.STM
-import Control.Concurrent.Unique
 import Control.Exception (bracket, uninterruptibleMask_)
 import Control.Monad
 import Data.Function
 import Data.Hashable
 import Data.List
+import Data.Unique
 
 -- | Handle of a subscriber to a publisher. Should be kept in order to
 -- unsubscribe. Subscribers are compared by a 'Unique' identifier assigned by the
@@ -85,7 +85,7 @@ instance Eq (Subscriber msg) where
       f (Subscriber _ u) = u
 
 instance Hashable (Subscriber msg) where
-  hashWithSalt i (Subscriber _ u) = hashWithSalt i u
+  hashWithSalt i (Subscriber _ u) = hashWithSalt i (hashUnique u)
 
 -- | Messages that a publisher will take. Normally these are not built
 -- directly; use 'subscribe', 'unsubscribe' and 'publish' instead.

@@ -23,7 +23,6 @@ library:
   dependencies:
     - conduit < 1.4
     - hashable < 1.6
-    - unique < 0.1
 tests:
   spec:
     main: Spec.hs
