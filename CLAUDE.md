@@ -30,7 +30,8 @@ inside workflows. If one must stay embedded, put one command per line.
 
 A test passes or fails on events (a message, an MVar, a count), never on time:
 no sleep, no "nothing happens within N ms". A `timeout` is only a backstop
-whose expiry is a failure. A delay lives only in `test/Backoff.hs`.
+whose expiry is a failure. Avoid `threadDelay`; where it is the honest tool
+(pacing, simulated work), keep it with a one-line comment saying why.
 
 ## Checks
 
