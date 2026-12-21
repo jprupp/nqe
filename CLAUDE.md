@@ -30,4 +30,4 @@ inside workflows. If one must stay embedded, put one command per line.
 
 `haskell-dev docs` must build with no warnings about broken markup. List the
 long lines with
-`git ls-files '*.hs' '*.yaml' '*.cabal' '*.md' | xargs grep -n '.\{120,\}'`.
+`git ls-files '*.hs' '*.yaml' '*.md' | xargs grep -n '.\{120,\}'`.
