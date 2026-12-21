@@ -8,4 +8,3 @@ dist-*
 cabal.project.local
 .ghc.environment.*
 # written from package.yaml by hpack, never committed
-*.cabal
