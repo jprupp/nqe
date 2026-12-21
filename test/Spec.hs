@@ -1,6 +1,6 @@
 {-# LANGUAGE LambdaCase #-}
 
-import Control.Concurrent (threadDelay)
+import Backoff (waitForever)
 import Control.Concurrent.Async
   ( AsyncCancelled (..),
     ExceptionInLinkedThread (..),
@@ -47,6 +47,11 @@ notifError e s = maybe False e (s >>= fromException)
 asyncChildError :: (Exception e) => Selector e -> Selector AsyncChildException
 asyncChildError e (AsyncChildException s) = maybe False e (fromException s)
 
+-- | The result of the action, or nothing after a minute: a backstop, so
+-- that a test whose event never comes fails instead of hanging.
+backstop :: IO a -> IO (Maybe a)
+backstop = timeout (60 * 1000 * 1000)
+
 pongServer :: Inbox Ping -> IO ()
 pongServer mbox =
   forever $ do
@@ -68,46 +73,55 @@ main =
         inbox <- newInbox :: IO (Inbox Pong)
         receiveMatchU (10 * 1000) inbox Just `shouldReturn` Nothing
       it "do not get in the way of an answer" $ do
-        g <- withProcess pongServer (queryS 5 Ping)
+        -- a minute: a backstop, which the answer comes well before
+        g <- withProcess pongServer (queryS 60 Ping)
         g `shouldBe` Just Pong
     describe "supervisor" $ do
-      let dummy = threadDelay $ 1000 * 1000
       it "all processes end without failure" $ do
         let action =
               withSupervisor KillAll $ \sup -> do
-                _ <- addChild sup dummy
-                _ <- addChild sup dummy
-                threadDelay $ 100 * 1000
+                first <- newEmptyMVar
+                second <- newEmptyMVar
+                _ <- addChild sup (putMVar first () >> waitForever)
+                _ <- addChild sup (putMVar second () >> waitForever)
+                -- both children run when the supervisor stops them
+                takeMVar first >> takeMVar second
         action `shouldReturn` ()
       it "one process crashes" $ do
         let action =
               withSupervisor IgnoreGraceful $ \sup -> do
-                _ <- addChild sup dummy
+                _ <- addChild sup waitForever
                 _ <- addChild sup (throwIO TestError1)
-                threadDelay $ 500 * 1000
-        action `shouldThrow` threadError testError1
+                -- the crash ends this wait
+                waitForever
+        backstop action `shouldThrow` threadError testError1
       it "reports a child that was cancelled behind its back" $ do
         let cancelled AsyncCancelled = True
             action =
               withSupervisor KillAll $ \sup -> do
-                child <- addChild sup dummy
+                child <- addChild sup waitForever
                 cancel child
-                threadDelay $ 500 * 1000
-        action `shouldThrow` threadError (asyncChildError cancelled)
+                -- the report of the child ends this wait
+                waitForever
+        backstop action `shouldThrow` threadError (asyncChildError cancelled)
       it "stops a child that never blocks" $ do
         counter <- newIORef (0 :: Int)
-        done <- timeout (5 * 1000 * 1000) . withSupervisor IgnoreAll $ \sup -> do
-          child <- addChild sup (busy counter)
-          threadDelay $ 100 * 1000
+        started <- newEmptyMVar
+        done <- backstop . withSupervisor IgnoreAll $ \sup -> do
+          child <- addChild sup (atomicModifyIORef' counter (\n -> (n + 1, ())) >> putMVar started () >> busy counter)
+          takeMVar started
           removeChild sup child
         done `shouldBe` Just ()
         readIORef counter >>= (`shouldSatisfy` (> 0))
+      -- The time limit of the child is the asynchronous exception that
+      -- stops it. The work never ends, so the limit is the only way it can
+      -- end, on a computer of any speed.
       it "lets a child time out of work that never blocks" $ do
         counter <- newIORef (0 :: Int)
         result <- newEmptyMVar
         got <- withSupervisor IgnoreAll $ \sup -> do
           _ <- addChild sup (timeout (100 * 1000) (busy counter) >>= putMVar result)
-          timeout (5 * 1000 * 1000) (takeMVar result)
+          backstop (takeMVar result)
         got `shouldBe` Just Nothing
       it "monitors processes" $ do
         let rcv i = receive i :: IO (Maybe SomeException)
@@ -160,7 +174,9 @@ main =
             _ <- subscribe pub (f (inboxToMailbox inbox))
             mapM_ ((`send` pub) . Event) msgs
             atomically $ check =<< mailboxFullSTM inbox
-            threadDelay $ 250 * 1000
+            -- The publisher handles messages in order, so by the time it
+            -- answers this it has dropped "drop".
+            _ <- subscribe pub (const (return ()))
             msgs' <- replicateM 2 (receive inbox)
             Event "meh" `send` pub
             msg <- receive inbox

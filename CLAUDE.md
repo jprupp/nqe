@@ -26,6 +26,12 @@ a line long only where a tool needs it so (a URL, a lock file) and say why.
 Put multi-line scripts in their own files (for example under `scripts/`), not
 inside workflows. If one must stay embedded, put one command per line.
 
+## Tests
+
+A test passes or fails on events (a message, an MVar, a count), never on time:
+no sleep, no "nothing happens within N ms". A `timeout` is only a backstop
+whose expiry is a failure. A delay lives only in `test/Backoff.hs`.
+
 ## Checks
 
 `haskell-dev docs` must build with no warnings about broken markup. List the
