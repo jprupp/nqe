@@ -12,6 +12,11 @@ and this project adheres to the
 - No longer depends on `unique`: mailboxes, inboxes and subscribers carry a
   `Data.Unique` from base, hashed with `hashUnique`.
 
+### Removed
+
+- `stack.yaml` and `flake.nix`: those of [jprupp/haskoin](https://github.com/jprupp/haskoin)
+  build the package.
+
 ## 0.7.1 - 2026-12-15
 
 ### Added

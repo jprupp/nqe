@@ -304,21 +304,23 @@ It runs in `IO`; in a pipeline over another monad, use `transPipe liftIO`.
 
 ## Develop
 
-Nix is the everyday builder (`haskell-dev.toml` says so); Stack works
-too; tests run with `haskell-dev test` or Stack only.
+The `stack.yaml` and the Nix flake that build this package are in
+[jprupp/haskoin](https://github.com/jprupp/haskoin), which has every package of the
+project as a submodule, this one in `repos/nqe`. In a clone of it:
 
 ```sh
-nix develop                    # a shell with GHC, the dependencies, cabal-install and hpack
-nix develop -c cabal haddock   # the Haddock pages
-nix build                      # the library, with its tests run in Nix's sandbox
-stack test                     # with Stack, on the snapshot of stack.yaml
+stack test nqe                                       # build and test with Stack
+nix build '.?submodules=1#nqe'                       # the library
+nix build '.?submodules=1#checks.x86_64-linux.nqe'   # the same, with its tests run in Nix's sandbox
+nix develop '.?submodules=1#nqe'                     # a shell with GHC and the dependencies
 ```
 
-`nix build` and `nix flake check` run the tests; to use the package from
-another flake, take `nqe.packages.${system}.default` of `github:jprupp/nqe`.
-Nix sees only files that git knows: `git add -N` a new file before building.
-The project's binary cache is `https://packages.haskoin.com/nix`; Nix uses it
-for a trusted user or with `--accept-flake-config`.
+[haskell-dev](https://github.com/jprupp/tools) is the everyday tool: in the folder of this package, `haskell-dev build`,
+`haskell-dev test` and `haskell-dev docs` run Cabal in that shell, compiling only what changed; `--stack` runs one of
+them with Stack instead.
+
+Nix sees only files that git knows: `git add -N` a new file before building. The flake names the project's binary
+cache, `https://packages.haskoin.com/nix`; Nix uses it for a user it trusts, or with `--accept-flake-config`.
 
 `package.yaml` is the source of the package description; change it, not
 `nqe.cabal`, which [hpack](https://github.com/sol/hpack) generates. The tests
