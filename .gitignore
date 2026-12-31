@@ -5,6 +5,6 @@ dist-*
 *~
 .stack-work/
 .stack-work-docs/
+.stack-work-release/
 cabal.project.local
 .ghc.environment.*
-# written from package.yaml by hpack, never committed
