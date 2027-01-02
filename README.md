@@ -51,7 +51,7 @@ dependencies:
 ```
 
 With Cabal, in the `build-depends` of your `.cabal` file. If your Stack
-snapshot has no `nqe` or an older one, add `nqe-0.7.0` to `extra-deps` in
+snapshot has no `nqe` or an older one, add `nqe-0.7.2` to `extra-deps` in
 `stack.yaml`.
 
 ## Quick start
